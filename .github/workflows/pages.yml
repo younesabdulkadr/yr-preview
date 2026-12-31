@@ -23,6 +23,9 @@ jobs:
         run: |
           mkdir -p public
           unzip -q yr-site.zip -d public
+          # Text overrides committed in the repo layer over the zip contents
+          # (binary assets stay in the zip; edit overrides/ for future fixes).
+          if [ -d overrides ]; then cp -r overrides/. public/; fi
           test -f public/index.html
           printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
       - uses: actions/configure-pages@v5
