@@ -654,10 +654,19 @@
   function distScale(){
     var aspect = window.innerWidth/window.innerHeight;
     if(aspect >= 1.15) return 1;
-    return Math.min(1.8, Math.pow(1.15/Math.max(aspect,0.35), 0.38) * 1.14);
+    /* phones: pull the camera well back (was *1.14 capped 1.8) so the
+       whole watch fits the top ~55% of the screen and the caption
+       panel below it never sits on the bracelet — Younes, 2026-12-31 */
+    return Math.min(2.15, Math.pow(1.15/Math.max(aspect,0.35), 0.38) * 1.38);
   }
-  /* on phones the caption sits under the watch, so lift the watch clear of it */
-  var watchLift = (window.innerWidth/window.innerHeight < 1.15) ? 1.05 : 0;
+  /* on phones the caption is a solid panel at the bottom, so lift the
+     watch into the upper half, clear of the panel (was a fixed 1.05).
+     Recomputed per frame so rotation/resize stays correct. */
+  function watchLift(){
+    var aspect = window.innerWidth/window.innerHeight;
+    if(aspect >= 1.15) return 0;
+    return Math.min(2.6, 1.15/Math.max(aspect,0.35) * 1.08);
+  }
 
   window.addEventListener('resize', function(){
     camera.aspect = window.innerWidth/window.innerHeight;
@@ -712,7 +721,7 @@
         s.rot[1] + Math.sin(t*0.34)*0.02*idle,
         s.rot[2]
       );
-      watch.position.y = 0.25 + watchLift + Math.sin(t*0.8)*0.055*idle;
+      watch.position.y = 0.25 + watchLift() + Math.sin(t*0.8)*0.055*idle;
 
       // exploded view offsets
       var e = s.explode;
