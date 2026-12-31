@@ -511,9 +511,9 @@ html[lang="ar"] .card .cat,html[lang="ar"] .foot-col h4,html[lang="ar"] .brand-s
     linear-gradient(to bottom,rgba(7,6,5,.55) 0%,rgba(7,6,5,.12) 10%,transparent 18%);}
   .stage{
     right:auto;left:auto;inset-inline:16px;width:auto;top:auto;
-    bottom:calc(64px + env(safe-area-inset-bottom,0px));
+    bottom:calc(48px + env(safe-area-inset-bottom,0px));
     transform:translateY(16px);text-align:center;
-    padding:20px 20px 22px;border-radius:20px;
+    padding:14px 16px 16px;border-radius:18px;
     background:linear-gradient(180deg,rgba(13,11,8,.86),rgba(7,6,5,.95));
     border:1px solid rgba(201,162,75,.28);
     box-shadow:0 24px 60px -24px rgba(0,0,0,.9);
@@ -521,14 +521,14 @@ html[lang="ar"] .card .cat,html[lang="ar"] .foot-col h4,html[lang="ar"] .brand-s
     backdrop-filter:blur(14px) saturate(120%);
   }
   .stage.on{transform:none}
-  .stage .rule{margin:0 auto 12px;width:56px;align-self:center}
-  .stage .eyebrow{font-size:10px;letter-spacing:.3em;margin-bottom:10px}
-  .stage h2{font-size:clamp(26px,7.4vw,33px);line-height:1.38;margin-bottom:10px;text-wrap:balance}
-  .stage p{font-size:15px;line-height:1.95;color:rgba(242,234,216,.9)}
-  .hero-cta{display:flex;gap:10px;margin-top:18px}
+  .stage .rule{margin:0 auto 8px;width:44px;align-self:center}
+  .stage .eyebrow{font-size:9.5px;letter-spacing:.3em;margin-bottom:6px}
+  .stage h2{font-size:clamp(23px,6.2vw,27px);line-height:1.3;margin-bottom:8px;text-wrap:balance}
+  .stage p{font-size:14px;line-height:1.65;color:rgba(242,234,216,.9)}
+  .hero-cta{display:flex;gap:8px;margin-top:12px}
   .hero-cta .btn{
-    flex:1 1 0;justify-content:center;min-height:52px;padding:14px 10px;
-    font-size:14.5px;text-align:center;
+    flex:1 1 0;justify-content:center;min-height:48px;padding:10px 8px;
+    font-size:13.5px;text-align:center;white-space:nowrap;
   }
   .rail{
     left:auto;right:8px;top:32%;gap:0;padding:6px 1px;border-radius:999px;
@@ -541,6 +541,7 @@ html[lang="ar"] .card .cat,html[lang="ar"] .foot-col h4,html[lang="ar"] .brand-s
   .hint{bottom:calc(14px + env(safe-area-inset-bottom,0px));font-size:10px;gap:5px}
   .hint i{height:12px}
   html[lang="ar"] .hint{letter-spacing:0}
+  html[lang="ar"] .stage h2,html[lang="ar"] .stage p{letter-spacing:0}
 
   /* below the hero: single clean column, nothing wider than the screen */
   section.block{padding-block:52px}
