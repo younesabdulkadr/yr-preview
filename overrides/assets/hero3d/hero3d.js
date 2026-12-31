@@ -657,7 +657,7 @@
     /* phones: pull the camera well back (was *1.14 capped 1.8) so the
        whole watch fits the top ~55% of the screen and the caption
        panel below it never sits on the bracelet — Younes, 2026-12-31 */
-    return Math.min(2.15, Math.pow(1.15/Math.max(aspect,0.35), 0.38) * 1.38);
+    return Math.min(2.0, Math.pow(1.15/Math.max(aspect,0.35), 0.38) * 1.30);
   }
   /* on phones the caption is a solid panel at the bottom, so lift the
      watch into the upper half, clear of the panel (was a fixed 1.05).
@@ -665,7 +665,7 @@
   function watchLift(){
     var aspect = window.innerWidth/window.innerHeight;
     if(aspect >= 1.15) return 0;
-    return Math.min(2.6, 1.15/Math.max(aspect,0.35) * 1.08);
+    return Math.min(2.35, 1.15/Math.max(aspect,0.35) * 0.98);
   }
 
   window.addEventListener('resize', function(){
